@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SavePlate — Buyer</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8uR2KfG0n+w0Y1c9v11KjJ6lE6g2n4zP3qK8r/6L6Xj0T4K7t7b/q2/Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="navbar-brand">🍽️ SavePlate</div>
+    <div class="navbar-right">
+      <span id="badge-notif" class="notif-badge" style="display:none">0</span>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+      <button onclick="logout()" class="danger">Logout</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Welcome</h3>
+      <p id="buyerName" class="muted"></p>
+      <hr>
+      <nav>
+        <a href="#food"><i class="fas fa-utensils"></i> Surplus Food</a>
+        <a href="#timeline"><i class="fas fa-history"></i> My Reservations</a>
+        <a href="#notifications"><i class="fas fa-bell"></i> Notifications</a> <a href="#chatbox" onclick="openChatPopup()"><i class="fas fa-comment-dots"></i> Chat</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section id="search" class="card" style="padding: 15px;">
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <i class="fas fa-search" style="color: var(--text-muted);"></i>
+            <input id="listingSearch" onkeyup="filterListings()" placeholder="Search by food name or location..." style="margin-bottom: 0;" />
+        </div>
+      </section>
+      
+      <section id="food" class="card">
+        <h2>Available Surplus Food</h2>
+        <div id="listing-grid" class="grid"></div>
+      </section>
+
+      <section id="timeline" class="card">
+        <h2>Reservation Timeline</h2>
+        <div id="timeline-list"></div>
+      </section>
+
+      <section id="notifications" class="card">
+        <h2>Notifications</h2>
+        <div id="notification-list"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="chat-float" onclick="openChatPopup()">💬 Chat</div>
+
+  <div id="chat-window" class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Chat</strong>
+      <button onclick="closeChatPopup()" class="ghost">Close</button>
+    </div>
+    <div id="chat-messages" style="height:260px;overflow:auto;margin-top:10px"></div>
+
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <input id="chatItem" placeholder="Item (optional)" />
+      <input id="chatMessage" placeholder="Write a message..." />
+      <button onclick="sendChat()" class="primary">Send</button>
+    </div>
+  </div>
+
+  <footer class="footer">© 2025 SavePlate Team | Group 19 | UTS Sibu</footer>
+
+<script src="ui.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+<script>
+  // Populate buyer name and initialize
+  const user = JSON.parse(localStorage.getItem('user') || 'null');
+  if (!user) { window.location.href='index.html'; }
+  if (user.role !== 'buyer') { alert('Access denied.'); window.location.href='index.html'; }
+  document.getElementById('buyerName').innerText = user.username + ' (Buyer)';
+
+  // render listings and timeline
+  renderListings();
+  renderTimeline();
+  loadChat();
+  updateNotifBadge();
+  renderNotifications(); // Initial render
+  setInterval(loadChat, 2000);
+  setInterval(updateNotifBadge, 2000);
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SavePlate — Seller</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8uR2KfG0n+w0Y1c9v11KjJ6lE6g2n4zP3qK8r/6L6Xj0T4K7t7b/q2/Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="navbar-brand">🍽️ SavePlate</div>
+    <div class="navbar-right">
+      <span id="badge-notif" class="notif-badge" style="display:none">0</span> <button onclick="toggleDarkMode()">Dark Mode</button>
+      <button onclick="logout()" class="danger">Logout</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Seller Panel</h3>
+      <p id="sellerName" class="muted"></p>
+      <hr>
+      <nav>
+        <a href="#analytics"><i class="fas fa-chart-bar"></i> Analytics</a>
+        <a href="#add"><i class="fas fa-plus-circle"></i> Add Listing</a>
+        <a href="#yourlist"><i class="fas fa-list-ul"></i> Your Listings</a>
+        <a href="#notifications"><i class="fas fa-bell"></i> Notifications</a> <a href="#chatbox" onclick="openChatPopup()"><i class="fas fa-inbox"></i> Inbox</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section id="analytics" class="card">
+        <h2>Analytics</h2>
+        <div class="analytics-stats">
+          <div class="smallcard card"><strong>Total Listings</strong><div id="countListings">0</div></div>
+          <div class="smallcard card"><strong>Total Reservations</strong><div id="countReservations">0</div></div>
+          <div class="smallcard card"><strong>Chat Messages</strong><div id="countMessages">0</div></div>
+        </div>
+        <canvas id="chartSales" style="margin-top:12px;max-width:600px"></canvas>
+      </section>
+
+      <section id="add" class="card">
+        <h2>Add Listing</h2>
+        <label for="foodName">Food Name</label>
+        <input id="foodName" placeholder="e.g., Apple Pie" />
+        <label for="expiry">Expiry</label>
+        <input id="expiry" placeholder="e.g., Today/Tomorrow/2025-12-31" />
+        <label for="discount">Discount</label>
+        <input id="discount" placeholder="e.g., 50%" />
+        <label for="location">Location</label>
+        <input id="location" placeholder="e.g., Sibu, Bakery XYZ" />
+        <label for="imgUpload">Image Upload</label>
+        <input id="imgUpload" type="file" accept="image/*" />
+        <button onclick="addListing()" class="primary">Add Listing</button>
+      </section>
+
+      <section id="yourlist" class="card">
+        <h2>Your Listings</h2>
+        <div id="listing-grid" class="grid"></div>
+      </section>
+
+      <section id="notifications" class="card">
+        <h2>Notifications</h2>
+        <div id="notification-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="chat-float" onclick="openChatPopup()">💬 Inbox</div>
+
+  <div id="chat-window" class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Chat Inbox</strong>
+      <button onclick="closeChatPopup()" class="ghost">Close</button>
+    </div>
+    <div id="chat-messages" style="height:260px;overflow:auto;margin-top:10px"></div>
+
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <input id="chatItem" placeholder="Item (optional)" />
+      <input id="chatMessage" placeholder="Write a message..." />
+      <button onclick="sendChat()" class="primary">Send</button>
+    </div>
+  </div>
+
+  <footer class="footer">© 2025 SavePlate Team | Group 19 | UTS Sibu</footer>
+
+<script src="ui.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+<script>
+  const currentUser = JSON.parse(localStorage.getItem('user')||'null');
+  if (!currentUser) { window.location.href='index.html'; }
+  if (currentUser.role !== 'seller') { alert('Access denied.'); window.location.href='index.html'; }
+  document.getElementById('sellerName').innerText = currentUser.username + ' (Seller)';
+
+  // init
+  renderListings();
+  loadChat();
+  updateAnalytics();
+  renderNotifications(); // Initial render
+  setInterval(loadChat, 2000);
+  setInterval(updateAnalytics, 3000);
+</script>
+</body>
+</html>

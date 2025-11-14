@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SavePlate — Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="ui.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="center-wrap">
+    <div class="login-card card">
+      <h1 class="navbar-brand" style="font-size: 2.8em; color: var(--color-primary);">🍽️ SavePlate</h1>
+      <p class="muted" style="margin-bottom: 30px;">Your platform to reduce food waste and strengthen community.</p>
+
+      <label for="role">Select Role</label>
+      <select id="role">
+        <option value="buyer">Buyer</option>
+        <option value="seller">Seller</option>
+      </select>
+
+      <label for="username">Enter Name</label>
+      <input id="username" placeholder="Your name" />
+
+      <div style="display:flex;gap:10px;margin-top:25px;">
+        <button onclick="login()" class="primary" style="flex: 2;">Get Started →</button>
+        <button onclick="guestDemo()" class="ghost" style="flex: 1;">Demo</button>
+      </div>
+
+      <p class="muted" style="margin-top: 30px; font-size: 0.8em;">© 2025 SavePlate Team | Group 19 | UTS Sibu</p>
+    </div>
+  </div>
+
+<script src="ui.js"></script>
+<script src="script.js"></script>
+<script>
+function guestDemo(){
+  document.getElementById('role').value = 'buyer';
+  document.getElementById('username').value = 'Guest Buyer';
+  login();
+}
+</script>
+</body>
+</html>
